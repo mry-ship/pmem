@@ -19,6 +19,8 @@ applies: spec.read_before_edit 为真且闸门不是 off、本对话未跳过记
 aliases:
 - 摘录截断
 - 对话记录末尾
+verified: '2026-11-26'
+verified_at: '2026-11-26T22:35:04.432+08:00'
 source:
   conversation: b0769dda-9730-42f8-84a2-6bf9080d94b7
   kind: code

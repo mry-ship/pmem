@@ -17,6 +17,8 @@ applies: 未设置 PMEM_NO_LAZY_DOCTOR
 aliases:
 - 记忆医生
 - 懒医生
+verified: '2026-11-26'
+verified_at: '2026-11-26T21:39:34.164+08:00'
 ---
 需求来源：本仓库要有记忆医生，触发挂在现有 Cursor/Claude/Codex Hook 上。
 必须保持：Gate 里只做毫秒级 claim 和 Popen，不在 Hook 进程里跑完体检；

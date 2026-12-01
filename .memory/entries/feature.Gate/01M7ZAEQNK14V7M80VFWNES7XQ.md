@@ -16,6 +16,8 @@ summary: 排除：Glob、Grep、失败 Read 或打开目录当成已读规格
 verify: uv run pytest tests/hooks/test_gate.py -q -k 'grep_ or glob_ or failed_ or
   is_error or writing_the_spec or pre_tool_edit'
 applies: 判断本对话是否已经读过模块规格时
+verified: '2026-11-26'
+verified_at: '2026-11-26T22:35:04.432+08:00'
 source:
   conversation: c6898741-27d3-42d3-adc6-a12993fd5225
 ---

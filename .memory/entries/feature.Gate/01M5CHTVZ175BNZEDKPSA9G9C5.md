@@ -18,8 +18,8 @@ aliases:
 - 混入类
 - mixin
 - 闸门结构
-verified: '2026-10-27'
-verified_at: '2026-10-27T14:44:21.736+08:00'
+verified: '2026-11-26'
+verified_at: '2026-11-26T22:26:34.569+08:00'
 source:
   conversation: 56cad1c4-fae9-44ef-a1f2-9a52de89fdf1
 ---

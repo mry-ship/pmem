@@ -16,8 +16,8 @@ aliases:
 - 结束提醒
 - 标头
 - followup
-verified: '2026-10-27'
-verified_at: '2026-10-27T15:48:07.123+08:00'
+verified: '2026-11-26'
+verified_at: '2026-11-26T22:37:42.734+08:00'
 source:
   conversation: 56cad1c4-fae9-44ef-a1f2-9a52de89fdf1
 ---

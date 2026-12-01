@@ -10,8 +10,8 @@ anchors:
 revision: git:74edc08
 author: 1002378395@qq.com
 note_date: '2026-10-14'
-verified: '2026-10-27'
-verified_at: '2026-10-27T14:44:12.602+08:00'
+verified: '2026-11-26'
+verified_at: '2026-11-26T22:35:04.432+08:00'
 ---
 闸门在两种情况下的实测行为：
 

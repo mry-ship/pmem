@@ -22,6 +22,8 @@ aliases:
 - 规格已读
 - 读过规格
 - spec_read
+verified: '2026-11-26'
+verified_at: '2026-11-26T22:35:04.432+08:00'
 source:
   conversation: c6898741-27d3-42d3-adc6-a12993fd5225
 ---

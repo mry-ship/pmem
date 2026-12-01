@@ -17,6 +17,8 @@ summary: 摘要和拦截按全库替代关系隐藏记忆；方括号路径仍�
 verify: uv run pytest tests/test_module_hierarchy.py::test_digest_and_gate_hide_child_lesson_superseded_by_parent
   tests/hooks/test_gate.py -k bracket
 applies: 读代码附摘要、改代码被拦时列坑，以及终端命令的写入目标含方括号时
+verified: '2026-11-26'
+verified_at: '2026-11-26T21:39:34.164+08:00'
 source:
   conversation: cbdc341f-d2f9-4242-9798-a49dba225746
 ---

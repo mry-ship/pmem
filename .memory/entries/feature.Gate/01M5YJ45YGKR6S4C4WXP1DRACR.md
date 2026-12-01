@@ -16,6 +16,8 @@ summary: 结束提醒分三本账；声明只认修改行；CLI 仅变量才 * �
 verify: uv run pytest tests/hooks/test_gate.py tests/test_quality_efficiency.py -k
   "analysis_gap or handoff or unresolved_module or declar"
 applies: 回合结束 followup 与 CLI 检索去重
+verified: '2026-11-26'
+verified_at: '2026-11-26T22:26:34.569+08:00'
 source:
   conversation: a5ba322b-9986-474a-82f5-658dd3bc9f80
 ---

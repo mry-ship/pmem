@@ -14,8 +14,8 @@ author: 1002378395@qq.com
 note_date: '2026-11-04'
 summary: 结束时每个改过的模块写 feature；有教训另写；不用记就说无需记录
 verify: pytest tests/test_quality_efficiency.py tests/test_feature_records.py
-verified: '2026-11-04'
-verified_at: '2026-11-04T17:04:24.128+08:00'
+verified: '2026-11-26'
+verified_at: '2026-11-26T21:40:39.335+08:00'
 ---
 更正（2026-10-19，v0.3.1）：结束提醒不再是“有教训才写、没有就回复无新教训”。
 现在每个改过的模块要写一条功能记录（kind=feature），另有教训再写；

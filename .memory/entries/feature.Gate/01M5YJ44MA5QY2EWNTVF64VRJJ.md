@@ -15,6 +15,8 @@ summary: analysis_reminder 缺省关；本仓库靠 DEFAULTS，config 不再显�
 verify: DEFAULTS 与 templates 为 false；本仓库 config.yaml 无 analysis_reminder 键；uv run
   pytest tests/hooks/test_gate.py -k analysis_reminder_defaults_off
 applies: 未在 config.yaml 显式写 analysis_reminder 的项目
+verified: '2026-11-26'
+verified_at: '2026-11-26T21:39:34.164+08:00'
 source:
   conversation: a5ba322b-9986-474a-82f5-658dd3bc9f80
 ---

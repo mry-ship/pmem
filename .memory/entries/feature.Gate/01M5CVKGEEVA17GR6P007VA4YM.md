@@ -17,6 +17,8 @@ note_date: '2026-10-20'
 summary: 命令内检索只放行按顺序接在该模块检索后的写入；检索失败时事后提醒补查
 verify: uv run pytest tests/hooks/test_gate.py -k "in_command or failed_in_command
   or same_command"
+verified: '2026-11-26'
+verified_at: '2026-11-26T22:34:24.441+08:00'
 source:
   conversation: 9ef91500-0ba8-471d-b103-5d232ce0615e
 ---

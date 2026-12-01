@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计规格 · Royal Smash</title>
+<style>
+:root { --bg:#f3efe7; --paper:#fffdf9; --ink:#1f1a17; --muted:#6f675f; --line:#e7e0d6; --soft:#f6f1e8; }
+body { margin:0; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+main { max-width:920px; margin:0 auto; padding:28px 20px 72px; }
+header, section { background:var(--paper); border-radius:18px; padding:22px 26px; }
+header { margin-bottom:8px; }
+h1 { font-size:1.7rem; line-height:1.3; margin:0 0 .35rem; }
+h2 { margin:0; padding-top:4px; font-size:1.2rem; border:0; }
+h3 { font-size:1rem; margin:1.2rem 0 .4rem; }
+.meta, figcaption { color:var(--muted); }
+nav { position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:8px; padding:10px 0; background:rgba(243,239,231,.94); }
+nav a { color:var(--ink); text-decoration:none; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:.86rem; }
+section { margin-top:14px; }
+.claim { margin:.7rem 0; padding:.15rem 0 .15rem .75rem; border-left:3px solid #d6d3d1; }
+.claim.fact { border-color:#0f766e; }
+.claim.inference { border-color:#b45309; }
+.claim.recommendation { border-color:#1d4ed8; }
+.badge { display:inline-block; font-size:.75rem; padding:0 .4rem; border-radius:999px; background:var(--soft); margin-right:.35rem; }
+.src { font-family:ui-monospace,Consolas,monospace; font-size:.85em; }
+.gap { background:#fff7ed; border:1px solid #fdba74; border-radius:12px; padding:.75rem .9rem; }
+.shots { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:12px; }
+.shots figure { margin:0; }
+img { max-width:100%; height:auto; border:1px solid var(--line); border-radius:12px; background:white; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; margin:.4rem 0 1rem; }
+th, td { border-bottom:1px solid var(--line); text-align:left; padding:.45rem .5rem; vertical-align:top; }
+th { background:var(--soft); font-weight:600; }
+.flow { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:12px 0; }
+.flow li { flex:1 1 140px; background:var(--soft); border-radius:12px; padding:12px; }
+.flow span { display:block; color:var(--muted); font-size:.75rem; margin-bottom:.2rem; }
+.cards, .split { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:12px 0; }
+.card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:white; }
+.card h3 { margin-top:0; }
+.bars { display:grid; gap:8px; margin:12px 0; }
+.bar-row { display:grid; grid-template-columns:72px 1fr 40px; gap:8px; align-items:center; font-size:.88rem; }
+.track { height:8px; background:#efe8de; border-radius:99px; overflow:hidden; }
+.fill { display:block; height:100%; background:#c2410c; border-radius:99px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:12px 0; }
+.chips li { background:var(--soft); border-radius:999px; padding:4px 12px; }
+@media (max-width:640px) { header, section { padding:18px 16px; } .bar-row { grid-template-columns:52px 1fr 32px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Royal Smash：用有限炮弹打塌高台上的结构</h1>
+  <p class="meta">证据级 · 标准 · 美国区 · 2026-12-01。还不能当施工图。</p>
+</header>
+<nav>
+  <a href="#conclusion">结论</a>
+  <a href="#evidence">证据</a>
+  <a href="#loop">玩法</a>
+  <a href="#levels">关卡</a>
+  <a href="#presentation">表现</a>
+  <a href="#market">市场</a>
+  <a href="#critique">优缺点</a>
+  <a href="#production">开工包</a>
+  <a href="#mix">玩法组合</a>
+</nav>
+
+<section id="conclusion">
+  <h2>结论</h2>
+  <table>
+    <caption>顶级核对。有一项否，本份就是证据级。</caption>
+    <thead><tr><th>核对项</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>实机局内</td><td>否</td></tr>
+      <tr><td>失败或结算</td><td>否</td></tr>
+      <tr><td>节拍</td><td>否。四格在，击中格仍是宣传图</td></tr>
+      <tr><td>三个钩子</td><td>是</td></tr>
+      <tr><td>五个界面</td><td>是</td></tr>
+      <tr><td>数值信心</td><td>是</td></tr>
+      <tr><td>在架端</td><td>是</td></tr>
+      <tr><td>评论</td><td>是。差评在骂打断</td></tr>
+      <tr><td>留下的原因</td><td>是</td></tr>
+      <tr><td>开工与组合</td><td>是</td></tr>
+    </tbody>
+  </table>
+  <p class="claim fact"><span class="badge">事实</span>玩家面对的是一款免费物理消除：炮在画面底部，限次发射，目标是打塌高台上的罐子和方块。过一关开下一关。Google Play 写明含广告和内购。<span class="src">s1</span></p>
+  <p class="claim inference"><span class="badge">推断</span>商店五图把卖点放在「一发打穿」和「解压」，没有展示剩余炮弹、金币和失败按钮。留存压力来自评论里反复出现的插屏广告，不是来自画面上的解谜说明。依据：s2 的五图，s4 的最新评论。</p>
+  <p class="claim recommendation"><span class="badge">建议</span>第一版只做竖屏炮击、有限炮弹、打空高台即过关，并把剩余炮弹写进结算奖励。广告如果要有，频率本身就是第一版设计，不要等差评后再补。</p>
+  <p class="gap">这是证据级，还不能当施工图。实机梯子停在播不成和本机不能抽帧，没有局内画面。下面的界面和数值只标明已知、口述和建议，不把建议写成对方的界面。</p>
+</section>
+
+<section id="evidence">
+  <h2>对标与证据</h2>
+  <table>
+    <caption>在架端</caption>
+    <thead><tr><th>端</th><th>这次</th><th>多出来的一句</th></tr></thead>
+    <tbody>
+      <tr><td>Google Play 美国区</td><td>打开了</td><td>含广告和内购，10M+ 下载。最新说明只写关卡重调。</td></tr>
+      <tr><td>App Store 美国区</td><td>打开了</td><td>Casual 榜第 26，有内购名单。最新说明写了 Welcome Back。</td></tr>
+      <tr><td>YouTube</td><td>打开了</td><td>没有播到实机帧。封面是投稿海报。</td></tr>
+      <tr><td>Windows</td><td>没单独打开</td><td>Play 页写了也有 Windows 版。</td></tr>
+      <tr><td>Steam、广告素材库</td><td>没打开</td><td>没有</td></tr>
+    </tbody>
+  </table>
+  <h3>主对象</h3>
+  <p class="claim fact"><span class="badge">事实</span>Royal Smash! - Physics Puzzle，开发者 Cypher Games，包名 com.cyphergames.royalsmash，App Store id 6780891673。美国区免费。iTunes 接口：评分约 4.70，190,953 条评分，版本 1.22.1，2026-06-30 上架，2026-11-27 更新，包体 458.8 MB，4+。<span class="src">s3</span></p>
+  <p class="claim fact"><span class="badge">事实</span>Google Play 页眉：4.6 星，558K 条评论，10M+ 下载，Everyone，含广告，含内购，2026-11-29 更新。同一页的评分区又写成 533K 条评论。两个数都照记。<span class="src">s1</span></p>
+  <p class="claim fact"><span class="badge">事实</span>App Store 详情页抓取时显示 Casual 榜第 26，评分区文字是 4.7 / 192K Ratings。年龄分级写明含广告。<span class="src">s2</span></p>
+
+  <h3>五张宣传图在承诺什么</h3>
+  <p class="meta">图来自美国区 App Store 宣传图，不是实机截图。Google Play 宣传图这次没落到文件里。</p>
+  <div class="shots">
+    <figure>
+      <img src="evidence/store-royal-smash-icon.jpg" alt="图标：炮管射出一颗球">
+      <figcaption><span class="src">s3</span> 图标卖的是出膛的一击，不卖角色。</figcaption>
+    </figure>
+    <figure>
+      <img src="evidence/store-royal-smash-01.jpg" alt="金字塔罐头和底部炮">
+      <figcaption><span class="src">s3</span> 承诺瞄准后打塌整齐的罐堆。画面没有关卡号和剩余炮弹。</figcaption>
+    </figure>
+    <figure>
+      <img src="evidence/store-royal-smash-02.jpg" alt="一发打穿果酱罐">
+      <figcaption><span class="src">s3</span> 承诺一发打穿并溅开。这是效果图，看不出这一发花了几颗弹。</figcaption>
+    </figure>
+    <figure>
+      <img src="evidence/store-royal-smash-03.jpg" alt="红罐墙和皇冠方块">
+      <figcaption><span class="src">s3</span> 用「会不会太难」承诺更密的结构。看不出难在弹少还是结构硬。</figcaption>
+    </figure>
+    <figure>
+      <img src="evidence/store-royal-smash-04.jpg" alt="沙漠场景里的方块被打飞">
+      <figcaption><span class="src">s3</span> 承诺用打飞东西来解压。场景从草地换成沙漠，炮的位置没变。</figcaption>
+    </figure>
+    <figure>
+      <img src="evidence/store-royal-smash-05.jpg" alt="双柱拱门结构">
+      <figcaption><span class="src">s3</span> 承诺好上手、停不下来。结构变成有柱子的拱，仍然没有界面信息。</figcaption>
+    </figure>
+  </div>
+
+  <h3>对照作</h3>
+  <table>
+    <thead><tr><th>产品</th><th>和主对象相同</th><th>不同</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Angry Smash<br>Tripledot<br>Play 4.9 / 62.7K 评论 / 1M+ 下载</td>
+        <td>限次炮击，打塌箱子、桶和石头，强调少发打完。</td>
+        <td>海盗岛救援故事。更新说明只写换回旧图标、关卡开始更快。可见评论同样抱怨广告和后期炮弹太少。</td>
+        <td><span class="src">s6</span></td>
+      </tr>
+      <tr>
+        <td>Smash Out: Cannon Fest 3D<br>Flare Star<br>App Store 4.7 / 15K 评分</td>
+        <td>炮击打塌彩色结构和罐子，连锁，无时间压力。</td>
+        <td>一条可见评论说没有广告，另一条说每局都有，开发者都回复了。内购名单里有 No Ads $9.99 和 NoAds Bundle $11.99。</td>
+        <td><span class="src">s7</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="claim inference"><span class="badge">推断</span>淘汰 Bounce n Bang：检索摘要里的 Play 简介是炮弹打墙反弹去打靶，玩家幻想不同。没有单独打开它的商店页，所以不记录它的评分。</p>
+
+  <h3>实机视频</h3>
+  <p class="gap">教程页（s5）没有播到实机。一次停在空白页，一次停在 30 秒前置广告且跳过按钮不可点。没有开局、失败、回大厅、付费界面的关键帧。</p>
+  <figure>
+    <img src="evidence/frame-royal-smash-cover.jpg" alt="教程视频的投稿封面，中央是爆炸和炮">
+    <figcaption><span class="src">s5</span> 这是该视频的投稿海报，未播放。上面有大字和频道角标，没有关卡号、剩余炮弹和结算，不能当作实机帧。</figcaption>
+  </figure>
+</section>
+
+<section id="loop">
+  <h2>核心玩法</h2>
+  <p class="claim fact"><span class="badge">事实</span>玩家幻想是把高台上的罐子、石头和塔打塌。商店怎么玩四步：调角度和力度，打易碎罐和重石头，打出连锁，清台后解锁下一关。<span class="src">s1</span></p>
+  <p class="claim fact"><span class="badge">事实</span>Angry Smash 把操作写成瞄准后松手发射。<span class="src">s6</span> Royal Smash 的商店正文只写「调角度和力度」，没有写手指是拖还是松手。</p>
+  <p class="claim inference"><span class="badge">推断</span>局内循环是：看结构、打弱点、等倒塌、再决定要不要补枪。依据是三款商店都把「少发、打支撑、连锁」写成同一件事，不是某一次实机。</p>
+  <p class="claim inference"><span class="badge">推断</span>局外循环在评论里更清楚：清台拿到金币，金币不够就看广告或买道具，然后开下一关。依据是 s2、s4 里多条评论在谈清台金币、额外炮弹和插屏，不是依据宣传图。</p>
+  <ol class="flow" aria-label="局内节拍">
+    <li><span>拍 1</span>炮在下，目标在上。手势未知。</li>
+    <li><span>拍 2</span>发射。宣传图里球打进堆中。</li>
+    <li><span>拍 3</span>飞溅。五张图的中心都是这一下。</li>
+    <li><span>拍 4</span>清台或补枪。没有实机，未知。</li>
+  </ol>
+  <table>
+    <caption>宣传图能支撑的画面，不是看完的一局</caption>
+    <thead><tr><th>拍</th><th>画面上有什么</th><th>玩家做什么</th><th>回馈</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>炮在底部，目标在高台</td><td>未知。手势没画出来</td><td>未知</td></tr>
+      <tr><td>2</td><td>球打进罐堆或方块堆</td><td>发射</td><td>罐子飞起、果酱溅开</td></tr>
+    </tbody>
+  </table>
+  <p class="claim fact"><span class="badge">事实</span>有玩家把一局时长写成大约 30 到 45 秒，并说旁边有大约 1 分钟广告。这是一条 1 星评论，不是计时测量。<span class="src">s4</span> 原话：every game lasts around 30/45 seconds.</p>
+  <p class="gap">失败时丢掉什么、从哪一拍重来、单手能不能完成，这次都没看到界面。</p>
+  <h3>核心体验</h3>
+  <p class="claim fact"><span class="badge">事实</span>击中这一拍有画面：五张宣传图和教程海报都把飞溅放在画面中心。瞄准手势、连锁是否自己接上、清台结算，这些拍没有实机帧，写未知。<span class="src">s3 s5</span></p>
+  <p class="claim fact"><span class="badge">事实</span>劝退在玩法外。最新 50 条里，写了原因的差评集中在广告、奖励变少、付费和丢进度。没有一条把「炮击本身不好玩」写成理由。<span class="src">s4</span></p>
+  <p class="claim fact"><span class="badge">事实</span>宣传情绪和评论情绪是同一句。五图标语有 RELIEVE STRESS；最新评论里 5 条把原因写成出气、减压或放松，原话包括 get your anger out。<span class="src">s3 s4</span></p>
+  <p class="claim inference"><span class="badge">推断</span>击中后的破坏是品类通例：Angry Smash 的商店文案同样在卖倒塌和连锁。<span class="src">s6</span> 「拿来出气」这句被写进 Royal Smash 的宣传图，对照作这次的更新说明里没有这句，所以先把它当成这款的传播句，不写成只有它能解压。</p>
+  <h3>三个钩子</h3>
+  <div class="cards">
+    <article class="card"><h3>商店钩子</h3><p>不看字也知道：炮把上面的东西打飞。</p></article>
+    <article class="card"><h3>首局钩子</h3><p>宣传承诺第一发就有飞溅。手感还没证实。</p></article>
+    <article class="card"><h3>再来一局</h3><p>剩弹没有额外奖励。再开主要是再砸一次。</p></article>
+  </div>
+  <p class="claim fact"><span class="badge">事实</span>商店钩子是「底下这门炮会把上面那堆东西打飞」。图标是出膛的球，第一张宣传图是炮对着罐堆，不看标语也能懂。<span class="src">s3</span> 预告前 3 秒没看到，这一截钩子未知。</p>
+  <p class="claim inference"><span class="badge">推断</span>首局钩子目前只证实到宣传承诺：第一发就该看到飞溅。手势和第一下是否真的爽，没有实机帧，不能写成已经成立。<span class="src">s3 s5</span></p>
+  <p class="claim fact"><span class="badge">事实</span>再来一局的钩子是缺的。有玩家写明，剩多少炮弹都不会多给奖励，打得省没有回报。<span class="src">s2</span> 评论里的「再开一局」更多是再砸一次出气，不是冲着结算奖励。<span class="src">s4</span> 插屏广告会把这一下打断。</p>
+</section>
+
+<section id="levels">
+  <h2>关卡与难度</h2>
+  <table>
+    <thead><tr><th></th><th>这次能说的</th><th>标记</th></tr></thead>
+    <tbody>
+      <tr><td>不变</td><td>竖屏，炮在底部，目标在一根高台上。五张图都是这个构图。</td><td>事实 s3</td></tr>
+      <tr><td>会变</td><td>罐堆、果酱罐、带皇冠的方块墙、沙漠方块、双柱拱。场景在草地、水面、沙漠之间换。</td><td>事实 s3</td></tr>
+      <tr><td>难度手段</td><td>商店只承诺关卡很多、要精度。图上的「太难」没有标出剩余炮弹。玩家口述后期炮弹变少，见市场一节，彼此数字不一致。</td><td>推断</td></tr>
+      <tr><td>失败后</td><td>没看到失败界面。更新说明写了弹尽后可以按住看桌子，再决定要不要继续。</td><td>事实是更新文案 s2；界面未见到</td></tr>
+    </tbody>
+  </table>
+  <p class="claim fact"><span class="badge">事实</span>1.22.1 的更新说明还写了：回归礼物（金币、无限生命、道具）、新的道具图标、重做的 Power Play 开始屏、木纹、新关卡、多阶段关卡更顺。1.11 的旧说明写过 Journey、前 300 关重做、限时活动和 Daily Gains。<span class="src">s2</span></p>
+  <p class="claim inference"><span class="badge">推断</span>关卡语法至少有两层：台上的结构在变；局外还有生命、多阶段和活动。活动名词没有出现在 Angry Smash 这次看到的更新说明里，所以先算 Royal Smash 的做法，不算品类通例。</p>
+</section>
+
+<section id="presentation">
+  <h2>表现</h2>
+  <p class="claim fact"><span class="badge">事实</span>宣传图是高饱和卡通：红蓝炮、黄边、皇冠、果酱和金属高光。场景是绘出来的城堡、海和沙漠，不是写实照片。<span class="src">s3</span></p>
+  <p class="claim recommendation"><span class="badge">建议</span>第一版沿用「炮固定在底部、目标悬在高台上、撞击要有溅射」的方向。道具换成自己的主题，不使用皇冠、皇室城堡和这套红蓝炮。</p>
+  <h3>五个界面</h3>
+  <table>
+    <thead><tr><th>屏幕</th><th>看到的</th><th>没看到</th></tr></thead>
+    <tbody>
+      <tr><td>局内</td><td>宣传图里有底部的炮和高台上的结构</td><td>关卡号、剩余炮弹、金币。建议新增剩余炮弹，这是建议，不是对方界面</td></tr>
+      <tr><td>失败</td><td>更新说明写了弹尽后可以按住看桌子</td><td>按钮长什么样</td></tr>
+      <tr><td>结算</td><td>没有画面</td><td>奖励怎么分列。建议把基础奖励和剩余炮弹分开写，这是建议</td></tr>
+      <tr><td>大厅</td><td>没有画面</td><td>入口和活动位</td></tr>
+      <tr><td>商店</td><td>只有商店页上的商品名和价格</td><td>游戏里的购买界面</td></tr>
+    </tbody>
+  </table>
+  <p class="gap">大厅、结算、商店、失败续关、联赛都没有画面。更新说明提到 Power Play 开始屏和按住看桌子，只能证明文案里有这些名字。</p>
+  <p class="claim inference"><span class="badge">推断</span>反馈主要靠撞击飞溅和倒塌，不靠界面文字。五张图都把爆炸放在画面中心，字只在顶栏标语上。音效没听到，不写。</p>
+</section>
+
+<section id="market">
+  <h2>商业与市场</h2>
+  <p class="claim fact"><span class="badge">事实</span>图标和标题卖的是「皇家」加「砸」。五张图的标语依次是：瞄准开火砸掉、一发最大破坏、会不会太难、缓解压力、好上手停不下来。<span class="src">s3</span></p>
+  <p class="gap">官方预告前 3 秒没看到。</p>
+  <h3>商店列出的内购</h3>
+  <p class="claim fact"><span class="badge">事实</span>App Store 这次展示的名单：Level End Offer $3.99，Gold Offer 1 $1.99，Progress Offer $2.99 和 $1.99，Bundle 1 $4.99，Royal Choice Buy All $7.99，Black Friday Deal $4.99，Royal Deal $5.99，Special Offer 1 $2.99。页面写了 Learn More，所以这不是全部商品。<span class="src">s2</span></p>
+  <p class="claim fact"><span class="badge">事实</span>这份名单里没有名为去广告的商品。Smash Out 的名单里有 No Ads $9.99。<span class="src">s2 s7</span> 有玩家说自己买过 Royal Smash 的去广告，并打到第 550 关，之后靠看广告领奖励。<span class="src">s2</span></p>
+  <h3>数值信心</h3>
+  <table>
+    <thead><tr><th>项目</th><th>官方</th><th>玩家口述</th><th>第一版建议</th></tr></thead>
+    <tbody>
+      <tr><td>单局奖励</td><td>空</td><td>一说普通 15、超难 50。另一说已改成 10、30、50。不合并</td><td>先让结算看见这笔数。具体区间等实机。调的是再来一局</td></tr>
+      <tr><td>继续或额外炮弹</td><td>空</td><td>一名玩家写 5 发要 900 金币</td><td>不把 900 写进规则</td></tr>
+      <tr><td>去广告</td><td>这次内购名单里没有这个商品名</td><td>有玩家说买过，并打到第 550 关</td><td>可以有入口。价格等实机。调的是打断，不是首局钩子</td></tr>
+    </tbody>
+  </table>
+  <h3>玩家口述的数字</h3>
+  <p class="meta">这些数字互相打架。只记录说法，不合成一张经济表。</p>
+  <table>
+    <thead><tr><th>说法</th><th>谁、何时</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>普通关 15 金币，超难关 50；5 发额外炮弹要 900 金币</td><td>Gramma Tree，9 月 4 日，商店长评论</td><td>s2</td></tr>
+      <tr><td>普通 / 难 / 超难从 15、45、75 改成 10、30、50，道具价格没降</td><td>Kai Carter，2026-11-25，Play 详情页可见评论，星级没显示</td><td>s1</td></tr>
+      <tr><td>第 234 关炮弹从 22 发改成 18 发</td><td>Matt F，2026-09-18，Play 详情页，星级没显示</td><td>s1</td></tr>
+      <tr><td>周赛 Prestige League 第一名 36,000 金币；每局积分 5 到 25</td><td>UVSAngie，1 星</td><td>s2 s4</td></tr>
+      <tr><td>剩余炮弹不额外加金币</td><td>The Lovely Patricia，8 月 18 日</td><td>s2</td></tr>
+    </tbody>
+  </table>
+
+  <h3>最新评论主题</h3>
+  <div class="bars" aria-label="50 条最新评论的星级">
+    <div class="bar-row"><span>5 星</span><span class="track"><span class="fill" style="width:52%"></span></span><span>26</span></div>
+    <div class="bar-row"><span>4 星</span><span class="track"><span class="fill" style="width:6%"></span></span><span>3</span></div>
+    <div class="bar-row"><span>3 星</span><span class="track"><span class="fill" style="width:10%"></span></span><span>5</span></div>
+    <div class="bar-row"><span>2 星</span><span class="track"><span class="fill" style="width:14%"></span></span><span>7</span></div>
+    <div class="bar-row"><span>1 星</span><span class="track"><span class="fill" style="width:18%"></span></span><span>9</span></div>
+  </div>
+  <p class="claim fact"><span class="badge">事实</span>美国区 App Store 最新评论 RSS 第一页，50 条，版本多为 1.22.1 和 1.21。星级：5 星 26，4 星 3，3 星 5，2 星 7，1 星 9。一条评论只归一个主题。含糊的 fun / love 不归进机制主题。<span class="src">s4</span></p>
+  <table>
+    <thead><tr><th>主题</th><th>条数</th><th>星级</th><th>原话</th></tr></thead>
+    <tbody>
+      <tr><td>广告频率或时长</td><td>11</td><td>1–5</td><td>ads after just about every level</td></tr>
+      <tr><td>称没有广告</td><td>2</td><td>5</td><td>best ADLESS game ever</td></tr>
+      <tr><td>解压</td><td>5</td><td>5</td><td>get your anger out</td></tr>
+      <tr><td>付费不爽</td><td>3</td><td>1</td><td>will no longer spend one penny</td></tr>
+      <tr><td>奖励变少</td><td>3</td><td>2–3</td><td>They lowered the rewards</td></tr>
+      <tr><td>没有云存档</td><td>1</td><td>2</td><td>no backup no sign in</td></tr>
+      <tr><td>联赛像机器人</td><td>1</td><td>1</td><td>Weekly, there's a Prestige League</td></tr>
+      <tr><td>上手简单</td><td>1</td><td>5</td><td>cute and easy too play</td></tr>
+    </tbody>
+  </table>
+  <p class="claim inference"><span class="badge">推断</span>最新 50 条里 5 星超过一半，但写了具体原因的差评集中在广告。短好评几乎不解释机制。不能把 4.7 的均分读成「广告问题不严重」。</p>
+  <h3>评论在保护什么、在骂什么</h3>
+  <p class="claim fact"><span class="badge">事实</span>好评在夸情绪和上手，不在夸某一关的解法。5 条写了解压；1 条写 cute and easy。另有 2 条 5 星在夸「没有广告」，夸的是变现，不是规则。<span class="src">s4</span></p>
+  <p class="claim fact"><span class="badge">事实</span>差评在骂打断。广告频率 11 条，奖励变少 3 条，付费 3 条，丢存档 1 条。高分和正文是分裂的：5 星里仍有人写广告差，原话 adds kinda stink。<span class="src">s4</span></p>
+  <p class="claim recommendation"><span class="badge">建议</span>保留的体验是「打中就塌」和「打完能出气」。必须改的打断是广告和奖励不可预期。关卡谜题本身没有被这批评论否定，所以第一版不要先改规则。</p>
+  <p class="claim fact"><span class="badge">事实</span>Play 详情页另外露出 3 条长评论，没有和上面 50 条混在一起：第 20 关仍看不懂金币怎么花；奖励下调；第 234 关炮弹变少。<span class="src">s1</span></p>
+
+  <h3>测评四类</h3>
+  <table>
+    <thead><tr><th>类型</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>教程</td><td>找到大量关卡解法视频。没有播放，不摘他们的打法。</td></tr>
+      <tr><td>首玩</td><td>搜索标题里有 tutorial / part 1。没有看完，没有独立主张。</td></tr>
+      <tr><td>强度榜</td><td>没有找到。</td></tr>
+      <tr><td>付费讨论</td><td>没有找到专门的付费视频。付费不满来自商店评论，不是测评。</td></tr>
+    </tbody>
+  </table>
+  <p class="claim fact"><span class="badge">事实</span>品类通例是限次炮击加广告和内购：Angry Smash、Smash Out 的商店文案和可见评论都是这个结构。<span class="src">s6 s7</span></p>
+  <p class="claim inference"><span class="badge">推断</span>Royal Smash 多出来的是皇家皮、把解压写进宣传图，以及更新说明里的回归礼包、生命、Power Play 和联赛抱怨。这些没有在两款对照的本次材料里同时出现。</p>
+  <h3>为什么有人留下</h3>
+  <p class="claim fact"><span class="badge">事实</span>10M+ 下载、4.6 到 4.7 的评分、Casual 榜第 26，都是结果，不是原因。<span class="src">s1 s2 s3</span></p>
+  <p class="claim inference"><span class="badge">推断</span>玩法成立：差评骂的是广告、改奖励和丢进度，不是炮击规则。依据是上面那张主题表。<span class="src">s4</span></p>
+  <p class="claim inference"><span class="badge">推断</span>传播成立：五图标语和评论原话都是「拿来解压」，别人转述时只需这一句。依据 s3 的 RELIEVE STRESS 和 s4 的 get your anger out。</p>
+  <p class="claim inference"><span class="badge">推断</span>这是品类窗口，不是只有皇家皮能活。Angry Smash 用同一句玩家幻想，Play 上 1M+ 下载、4.9 星。<span class="src">s6</span> 皇家配色负责在商店里被认出来，不负责证明玩法只有它成立。</p>
+</section>
+
+<section id="critique">
+  <h2>优缺点与改法</h2>
+  <p class="claim fact"><span class="badge">事实</span>品类通例：底部炮、高台结构、少发打塌、免费下载、广告和内购同时存在。</p>
+  <p class="claim inference"><span class="badge">推断</span>这款的特点是宣传把解压放在解谜前面，并用皇室配色把和其他炮击游戏的商店图分开。</p>
+  <h3>优点</h3>
+  <p class="claim fact"><span class="badge">事实</span>五张图用同一种构图讲清楚「炮在下面、东西在上面、打了会塌」。不看简介也能懂。<span class="src">s3</span></p>
+  <p class="claim fact"><span class="badge">事实</span>最新评论里有人明确说拿它出气、减压，不只是写一个 fun。<span class="src">s4</span></p>
+  <p class="claim fact"><span class="badge">事实</span>有玩家打到第 550 关，并说除了去广告没有再花钱。说明长线不一定只靠付费。<span class="src">s2</span></p>
+  <h3>缺点</h3>
+  <p class="claim fact"><span class="badge">事实</span>最新样本里，写了原因的差评集中在插屏广告，而且 5 星评论里也有人嫌广告。<span class="src">s4</span></p>
+  <p class="claim fact"><span class="badge">事实</span>多名玩家说清台奖励变少，或打得再省也不会多给。数字对不上，但方向一致。<span class="src">s1 s2</span></p>
+  <p class="claim fact"><span class="badge">事实</span>有玩家换机后从很高的关卡回到第 1 关，因为没有登录和备份。<span class="src">s4</span></p>
+  <h3>改法</h3>
+  <p class="claim recommendation"><span class="badge">建议</span>针对广告：第一版把插屏放在固定间隔，例如每 3 关一次，并在失败续关之外保留「看广告换炮弹」这一条自愿广告。间隔用自己的试玩定，不照抄评论里的 30 秒或 1 分钟。</p>
+  <p class="claim recommendation"><span class="badge">建议</span>针对奖励变少：结算页写明本关基础金币和剩余炮弹加成。玩家能看见省弹有回报，就不需要先相信后台数字。</p>
+  <p class="claim recommendation"><span class="badge">建议</span>针对丢进度：第一版用平台账号保存关卡号。没有账号之前，不要做周赛排名。</p>
+  <h3>不作为卖点</h3>
+  <p class="claim recommendation"><span class="badge">建议</span>不要把「几百关」「周赛第一名几万金币」「买过去广告」写进自己的商店承诺。关卡产量、联赛奖金和去广告价格这次都没有官方表，只有玩家口述或对照作的价。</p>
+</section>
+
+<section id="production">
+  <h2>开工包</h2>
+  <h3>最小版本</h3>
+  <table>
+    <thead><tr><th>必须有</th><th>可以后补</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>竖屏；炮固定在底部；高台上的可倒塌结构；有限炮弹；打空即过关；失败后重开这一关；结算显示基础奖励和剩余炮弹。</td>
+        <td>金币商店、去广告、生命、回归礼包、多阶段关卡、周赛、Power Play。这些名字来自更新说明或评论，第一版没有画面可以照着做。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="claim recommendation"><span class="badge">建议</span>第一版 30 关，每关只改结构不改规则：罐堆、有缺口的墙、带一根支撑的拱，三种就够。30 这个数是建议，不是对方的关卡量。</p>
+  <h3>未证实问题</h3>
+  <ul>
+    <li>瞄准是拖曳、松手，还是点两下。商店没写，视频没看成。</li>
+    <li>剩余炮弹、金币栏、失败按钮长什么样。</li>
+    <li>官方的金币产量、额外炮弹价格、去广告价格。现有数字都是玩家口述，而且不一致。</li>
+    <li>Google Play 的宣传图是否和 App Store 这五张相同。</li>
+    <li>预告片前 3 秒，以及一局里面广告实际出现的时机。</li>
+  </ul>
+</section>
+
+<section id="mix">
+  <h2>玩法组合</h2>
+  <p class="meta">扩展项。这次没有打开畅销前 200 的榜，所以不写名次。候选来自已经打开的对照作，以及宣传图里已经出现的动作。</p>
+
+  <h3>方案一 · 换皮：循环不动，换成日用器皿</h3>
+  <p class="claim recommendation"><span class="badge">建议</span>炮、有限炮弹、打塌高台、清台过关都留下。主题从皇室城堡换成厨房里的罐、瓶和架子。图标仍是「一个东西从管里射出去」。</p>
+  <p class="claim inference"><span class="badge">推断</span>契合有旁证：Angry Smash 用海盗皮做同一句玩家幻想，Play 上 1M+ 下载、4.9 星，说明这个循环换皮之后商店还认。<span class="src">s6</span> Royal Smash 自己的五图也已经在草地、海和沙漠之间换景，炮和输赢没变。<span class="src">s3</span></p>
+  <p class="claim recommendation"><span class="badge">建议</span>组合后的一局：看架子上的瓶罐，发射，打中就洒出来，打空这层架子即过关。再来一局的钩子仍要补上剩弹奖励，否则只是另一张皮。</p>
+  <p class="claim recommendation"><span class="badge">建议</span>好玩仍在原来的击中拍，不在新主题本身。不好玩的情况：第一张宣传图看不出「一发打塌」，商店钩子就没了。</p>
+
+  <h3>方案二 · 组合：打塌之后，同色自己接上</h3>
+  <p class="claim recommendation"><span class="badge">建议</span>第一发仍然直接打塌，不先做找色题。被打中的那一团如果旁边是同色，才额外崩开。颜色只扩大连锁，不取代炮击。</p>
+  <p class="claim inference"><span class="badge">推断</span>契合来自宣传图本身：罐、果酱和方块已经按颜色成组，但颜色目前只是画上去的，不是规则。<span class="src">s3</span> 商店文案把连锁写成卖点，却没有写连锁靠什么触发。<span class="src">s1</span></p>
+  <p class="claim recommendation"><span class="badge">建议</span>一局：瞄准一处同色接缝，发射，先看到飞溅，再看到同色跟着掉。再来一局的钩子是「这一发有没有带上旁边」。好玩的新拍在击中之后的那一下，原来的飞溅还在。</p>
+  <p class="claim recommendation"><span class="badge">建议</span>不好玩的情况：若第一发必须先找颜色才能打掉任何东西，首局就从解压变成解题，和评论里的出气理由相反。<span class="src">s4</span></p>
+
+  <h3>方案三 · 组合：先碰一次边，再打塌</h3>
+  <p class="claim recommendation"><span class="badge">建议</span>前几关仍是直接瞄准。后面的关才要求炮弹先碰到台侧或一个挡板，再掉进结构。输赢仍是把台上的东西打空。</p>
+  <p class="claim inference"><span class="badge">推断</span>宣传图里的拱、双柱和墙已经在挡直线。<span class="src">s3</span> 商店写要调角度和力度。<span class="src">s1</span> 反弹是把「角度」从装饰变成一个能看见的结果。Angry Smash 写的是直接打障碍，没有把反弹当卖点，所以这不是品类通例。<span class="src">s6</span></p>
+  <p class="claim recommendation"><span class="badge">建议</span>一局：看挡板，把角度抬高，先看见球碰到边，再看见结构塌。再来一局的钩子是「刚才差一点点没碰到边」。好玩在发射和击中之间多出来的那一拍。</p>
+  <p class="claim recommendation"><span class="badge">建议</span>不好玩的情况：第一分钟就强制反弹。评论把这游戏当成好上手的出气，开局算弹道会把商店钩子和首局钩子拆开。<span class="src">s4</span></p>
+
+  <h3>看过但没选</h3>
+  <p class="claim recommendation"><span class="badge">建议</span>炮击再加一条合成养成：打塌掉材料，合成更大的炮。评论已经在骂奖励变少和付费，这条会把数值打断做成核心，四条契合里过不了第 3 条。<span class="src">s4</span></p>
+</section>
+</main>
+</body>
+</html>

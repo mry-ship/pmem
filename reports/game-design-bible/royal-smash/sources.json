@@ -1,0 +1,109 @@
+{
+  "subject": "Royal Smash",
+  "mode": "title",
+  "depth": "standard",
+  "storefront": "US",
+  "fantasy": "用有限炮弹打塌高台上的结构",
+  "titles": [
+    {
+      "role": "primary",
+      "name": "Royal Smash! - Physics Puzzle",
+      "developer": "Cypher Games",
+      "packageId": "com.cyphergames.royalsmash",
+      "appStoreId": "6780891673",
+      "playUrl": "https://play.google.com/store/apps/details?id=com.cyphergames.royalsmash&hl=en&gl=us",
+      "appStoreUrl": "https://apps.apple.com/us/app/royal-smash-physics-puzzle/id6780891673",
+      "why": "名称、包名和开发者同时对上，是炮击打塌结构，不是同名的其他玩法。"
+    },
+    {
+      "role": "comp",
+      "name": "Angry Smash",
+      "developer": "Tripledot Studios Limited",
+      "packageId": "com.tripledot.angrysmash",
+      "appStoreId": "6785384304",
+      "playUrl": "https://play.google.com/store/apps/details?id=com.tripledot.angrysmash&hl=en&gl=us",
+      "appStoreUrl": "https://apps.apple.com/us/app/id6785384304",
+      "why": "同一玩家幻想：限次炮击、打塌结构、连锁。皮是海盗岛，用来区分品类通例和皇家皮。"
+    },
+    {
+      "role": "comp",
+      "name": "Smash Out: Cannon Fest 3D",
+      "developer": "Flare Star LLC",
+      "appStoreId": "6790393756",
+      "playUrl": "",
+      "appStoreUrl": "https://apps.apple.com/us/app/smash-out-cannon-fest-3d/id6790393756",
+      "why": "商店文案同样是炮击打塌彩色结构。评价里广告有无互相矛盾，用来对照 Royal Smash 的广告争议。"
+    }
+  ],
+  "dropped": [
+    {
+      "name": "Bounce n Bang",
+      "why": "玩家幻想不同：炮弹打墙反弹去打靶，不是打塌高台上的结构。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Google Play 美国区详情页",
+      "url": "https://play.google.com/store/apps/details?id=com.cyphergames.royalsmash&hl=en&gl=us",
+      "platform": "google-play",
+      "country": "US",
+      "captured": "2026-12-01"
+    },
+    {
+      "id": "s2",
+      "title": "App Store 美国区详情页",
+      "url": "https://apps.apple.com/us/app/royal-smash-physics-puzzle/id6780891673",
+      "platform": "app-store",
+      "country": "US",
+      "captured": "2026-12-01"
+    },
+    {
+      "id": "s3",
+      "title": "iTunes lookup API",
+      "url": "https://itunes.apple.com/lookup?id=6780891673&country=us",
+      "platform": "app-store",
+      "country": "US",
+      "captured": "2026-12-01"
+    },
+    {
+      "id": "s4",
+      "title": "App Store 最新评论 RSS 第一页",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/id=6780891673/sortBy=mostRecent/json",
+      "platform": "app-store",
+      "country": "US",
+      "captured": "2026-12-01"
+    },
+    {
+      "id": "s5",
+      "title": "YouTube 搜索与教程视频页",
+      "url": "https://www.youtube.com/watch?v=EiNq5JpPYn0",
+      "platform": "youtube",
+      "country": "US",
+      "captured": "2026-12-01"
+    },
+    {
+      "id": "s6",
+      "title": "Angry Smash Google Play 美国区",
+      "url": "https://play.google.com/store/apps/details?id=com.tripledot.angrysmash&hl=en&gl=us",
+      "platform": "google-play",
+      "country": "US",
+      "captured": "2026-12-01"
+    },
+    {
+      "id": "s7",
+      "title": "Smash Out App Store 美国区",
+      "url": "https://apps.apple.com/us/app/smash-out-cannon-fest-3d/id6790393756",
+      "platform": "app-store",
+      "country": "US",
+      "captured": "2026-12-01"
+    }
+  ],
+  "gaps": [
+    "内嵌浏览器打开 Google Play 超时，没有 Play 宣传图截图。",
+    "YouTube 停在前置广告，跳过按钮不可点，没有看完一局，也没有关键帧。",
+    "没有看到官方预告的前 3 秒。",
+    "去广告商品没有出现在本次抓到的 App Store 内购名单前 10 条里。",
+    "局内剩余炮弹、金币栏、失败界面和结算界面都没有落盘画面。"
+  ]
+}

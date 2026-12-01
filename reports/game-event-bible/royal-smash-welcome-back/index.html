@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>活动规格 · Royal Smash · Welcome Back</title>
+<style>
+:root { --bg:#f3efe7; --paper:#fffdf9; --ink:#1f1a17; --muted:#6f675f; --line:#e7e0d6; --soft:#f6f1e8; }
+body { margin:0; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+main { max-width:920px; margin:0 auto; padding:28px 20px 72px; }
+header, section { background:var(--paper); border-radius:18px; padding:22px 26px; }
+header { margin-bottom:8px; }
+h1 { font-size:1.7rem; line-height:1.3; margin:0 0 .35rem; }
+h2 { margin:0; padding-top:4px; font-size:1.2rem; border:0; }
+h3 { font-size:1rem; margin:1.2rem 0 .4rem; }
+.meta, figcaption { color:var(--muted); }
+nav { position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:8px; padding:10px 0; background:rgba(243,239,231,.94); }
+nav a { color:var(--ink); text-decoration:none; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:.86rem; }
+section { margin-top:14px; }
+.claim { margin:.7rem 0; padding:.15rem 0 .15rem .75rem; border-left:3px solid #d6d3d1; }
+.claim.fact { border-color:#0f766e; }
+.claim.inference { border-color:#b45309; }
+.claim.recommendation { border-color:#1d4ed8; }
+.badge { display:inline-block; font-size:.75rem; padding:0 .4rem; border-radius:999px; background:var(--soft); margin-right:.35rem; }
+.src { font-family:ui-monospace,Consolas,monospace; font-size:.85em; }
+.gap { background:#fff7ed; border:1px solid #fdba74; border-radius:12px; padding:.75rem .9rem; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; margin:.4rem 0 1rem; }
+th, td { border-bottom:1px solid var(--line); text-align:left; padding:.45rem .5rem; vertical-align:top; }
+th { background:var(--soft); font-weight:600; }
+.flow { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:12px 0; }
+.flow li { flex:1 1 140px; background:var(--soft); border-radius:12px; padding:12px; }
+.flow span { display:block; color:var(--muted); font-size:.75rem; margin-bottom:.2rem; }
+.cards, .split { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:12px 0; }
+.card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:white; }
+.card h3 { margin-top:0; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:12px 0; }
+.chips li { background:var(--soft); border-radius:999px; padding:4px 12px; }
+@media (max-width:640px) { header, section { padding:18px 16px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Royal Smash · Welcome Back gifts</h1>
+  <p class="meta">证据级 · 标准 · 美国区 · 2026-12-01。还不能照做一版。</p>
+</header>
+<nav>
+  <a href="#conclusion">结论</a>
+  <a href="#evidence">证据</a>
+  <a href="#rules">规则</a>
+  <a href="#loop">和核心循环</a>
+  <a href="#pressure">压力和奖励</a>
+  <a href="#reviews">点名评论</a>
+  <a href="#remake">可做的一版</a>
+  <a href="#gaps">未证实</a>
+</nav>
+
+<section id="conclusion">
+  <h2>结论</h2>
+  <table>
+    <caption>顶级核对。有一项否，本份就是证据级。</caption>
+    <thead><tr><th>核对项</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>触发</td><td>是。离开后再回来</td></tr>
+      <tr><td>入口</td><td>否</td></tr>
+      <tr><td>完成</td><td>否</td></tr>
+      <tr><td>奖励名词</td><td>是</td></tr>
+      <tr><td>参数表</td><td>是</td></tr>
+      <tr><td>边界</td><td>是</td></tr>
+      <tr><td>评论</td><td>是。没有点名</td></tr>
+      <tr><td>循环</td><td>是。写成回流</td></tr>
+      <tr><td>梯子</td><td>是。说明、评论、视频和宣传图都查过，没有活动界面</td></tr>
+    </tbody>
+  </table>
+  <p class="gap">这是证据级，还不能照做一版。开发者只说离开后再回来，能拿到金币、无限生命和道具。离开多久、在哪领、领几次都是参数，不是官方数字。</p>
+  <p class="claim fact"><span class="badge">事实</span>类型是回归。App Store 1.22.1 的说明写：离开一段时间再回来，有一叠金币、无限生命和道具在等。<span class="src">s1</span></p>
+  <p class="claim fact"><span class="badge">事实</span>玩家幻想沿用已有游戏规格：用有限炮弹打塌高台上的结构。这次不重拆整款游戏。</p>
+</section>
+
+<section id="evidence">
+  <h2>证据</h2>
+  <p class="claim fact"><span class="badge">事实</span>同一段 Welcome Back 正文出现在 App Store 的 1.19、1.19.1、1.20、1.21、1.22 和 1.22.1。这是一段说明被多个版本号接着用，不是六次新活动。<span class="src">s1</span></p>
+  <p class="claim fact"><span class="badge">事实</span>Google Play 美国区最新说明只写关卡重调和手感，没有 Welcome Back 这个名字。更新日显示 2026-11-29。<span class="src">s2</span></p>
+  <h3>同版本其他功能</h3>
+  <p class="meta">这些写在同一段 App Store 说明里，不属于 Welcome Back 的规则。</p>
+  <table>
+    <thead><tr><th>名字</th><th>说明里的动词</th></tr></thead>
+    <tbody>
+      <tr><td>Hold to See the Table</td><td>弹尽后按住，先看桌子再决定要不要继续</td></tr>
+      <tr><td>道具图标、木纹</td><td>外观更新</td></tr>
+      <tr><td>Power Play 开始屏</td><td>这次只写重做开始屏，不把它当成回归奖励</td></tr>
+      <tr><td>关卡</td><td>新关、难度更顺、多阶段关卡更好</td></tr>
+    </tbody>
+  </table>
+  <p class="gap">没有活动入口、倒计时或领奖界面的图。</p>
+</section>
+
+<section id="rules">
+  <h2>规则</h2>
+  <ol class="flow" aria-label="回归路径">
+    <li><span>1</span>离开一段时间。多久未知。</li>
+    <li><span>2</span>再打开游戏。</li>
+    <li><span>3</span>领取。入口和数量未知。</li>
+  </ol>
+  <div class="split">
+    <article class="card"><h3>已知</h3><p>离开后再回来。奖励是金币、无限生命、道具。</p></article>
+    <article class="card"><h3>未知</h3><p>入口、离开天数、完成条件、失败结果、奖励数量。</p></article>
+  </div>
+  <table>
+    <thead><tr><th>格子</th><th>内容</th><th>标记</th></tr></thead>
+    <tbody>
+      <tr><td>入口</td><td>未知。说明没写按钮在哪</td><td>未知</td></tr>
+      <tr><td>持续多久</td><td>未知。没写离开几天，也没写礼物保留多久</td><td>未知</td></tr>
+      <tr><td>玩家要做什么</td><td>离开一段时间后再打开游戏</td><td>事实 s1</td></tr>
+      <tr><td>怎样算完成</td><td>未知。没写要过一关才算领到</td><td>未知</td></tr>
+      <tr><td>失败会怎样</td><td>未知</td><td>未知</td></tr>
+      <tr><td>奖励</td><td>金币、无限生命、道具。没有数量</td><td>事实 s1，开发者声称</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="loop">
+  <h2>和核心循环</h2>
+  <p class="claim fact"><span class="badge">事实</span>说明没有要求多开几局，也没有改怎么打塌高台。能确定的动作只是「离开后再回来」。<span class="src">s1</span></p>
+  <p class="claim inference"><span class="badge">推断</span>奖励名词进的是继续打的资源：生命用来再开，道具用来打高台。金币是否能换炮弹，说明没写。依据是奖励名单加上已有规格里的有限炮弹。</p>
+  <p class="claim fact"><span class="badge">事实</span>说明没写倒计时、名次或必须付费。压力来源未知。<span class="src">s1</span></p>
+  <p class="claim inference"><span class="badge">推断</span>它碰的不是商店钩子、首局钩子或再来一局钩子。人已经离开，活动只承诺回来时有东西可领。这是回流。</p>
+</section>
+
+<section id="pressure">
+  <h2>压力和奖励</h2>
+  <ul class="chips" aria-label="说明里点名的奖励">
+    <li>金币</li>
+    <li>无限生命</li>
+    <li>道具</li>
+  </ul>
+  <p class="claim fact"><span class="badge">事实</span>奖励只有三个名词：金币、无限生命、道具。没有个数，没有价格。<span class="src">s1</span></p>
+  <p class="gap">不能把别的评论里的 15 金币、900 金币买炮弹写进这个活动。那些句子没有点名 Welcome Back。</p>
+</section>
+
+<section id="reviews">
+  <h2>点名评论</h2>
+  <p class="gap">App Store 最新 50 条和 Play 详情页露出的 3 条长评论，都没有出现 Welcome Back、回归礼物或这句离开再回来。这次没有活动差评，也不能用广告差评代替。<span class="src">s2 s3</span></p>
+</section>
+
+<section id="remake">
+  <h2>可做的一版</h2>
+  <table>
+    <caption>参数表。怎么定这一列是建议，不是 Royal Smash 的官方规则。</caption>
+    <thead><tr><th>参数</th><th>证据</th><th>未证实时怎么定</th><th>调的钩子</th></tr></thead>
+    <tbody>
+      <tr><td>离开多久</td><td>说明只写离开一段时间</td><td>用自己的回流数据定天数</td><td>回流</td></tr>
+      <tr><td>入口</td><td>未知</td><td>回到游戏的第一屏就能领，不先打一关</td><td>回流</td></tr>
+      <tr><td>怎样算领到</td><td>没写要过关</td><td>打开即领</td><td>回流</td></tr>
+      <tr><td>领几次</td><td>未知</td><td>同一段离开只领一次</td><td>回流</td></tr>
+      <tr><td>三种奖励的量</td><td>只有名词，没有数</td><td>够再打几局，不给永久优势</td><td>再来一局</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="gaps">
+  <h2>未证实</h2>
+  <ul>
+    <li>入口在哪个界面，要不要点领取。</li>
+    <li>离开多久才触发，礼物放多久。</li>
+    <li>金币、生命、道具各给多少，无限生命持续多久。</li>
+    <li>Play 端是没有这个活动，还是说明没写。</li>
+    <li>有没有玩家真的领到。打开的评论里没人点名。</li>
+  </ul>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "game": "Royal Smash! - Physics Puzzle",
+  "event": "Welcome Back gifts",
+  "eventNameFrom": "latest-update",
+  "depth": "standard",
+  "storefront": "US",
+  "fantasy": "用有限炮弹打塌高台上的结构",
+  "sameUpdate": [
+    "Hold to See the Table",
+    "新的道具图标",
+    "Power Play 开始屏重做",
+    "木纹更新",
+    "新关卡、难度调整、多阶段关卡"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "App Store 美国区版本说明",
+      "url": "https://apps.apple.com/us/app/royal-smash-physics-puzzle/id6780891673",
+      "platform": "app-store",
+      "country": "US",
+      "captured": "2026-12-01"
+    },
+    {
+      "id": "s2",
+      "title": "Google Play 美国区详情页",
+      "url": "https://play.google.com/store/apps/details?id=com.cyphergames.royalsmash&hl=en&gl=us",
+      "platform": "google-play",
+      "country": "US",
+      "captured": "2026-12-01"
+    },
+    {
+      "id": "s3",
+      "title": "App Store 最新评论 RSS 第一页",
+      "url": "https://itunes.apple.com/us/rss/customerreviews/id=6780891673/sortBy=mostRecent/json",
+      "platform": "app-store",
+      "country": "US",
+      "captured": "2026-12-01"
+    }
+  ],
+  "gaps": [
+    "没有活动界面",
+    "离开多久才算回归未知",
+    "奖励数量未知",
+    "Google Play 最新说明没写这个活动",
+    "打开的评论没有点名 Welcome Back"
+  ]
+}

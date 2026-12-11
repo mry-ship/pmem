@@ -9,6 +9,8 @@ gate:
   watch: []               # 为空 = 所有已登记模块的路径都受守护
   ignore: ["**/*.md", "docs/**", ".memory/**", ".cursor/**"]
   skip_markers: ["跳过记忆", "skip-memory"]
+  question_review: false  # 关：看过代码/提问涉及模块却未查记忆时，不再用 stop followup 强行追一轮
+
 write:
   default_status: active  # active 直接生效 / draft 需审阅
   content_min: 20

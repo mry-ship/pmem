@@ -150,9 +150,13 @@ def test_init_wires_claude_and_codex_without_touching_their_other_settings(tmp_p
     assert agents_md.count("<!-- pmem:end -->") == 1
     assert agents_md.count("<!-- pmem-quality:begin -->") == 1
     assert agents_md.count("<!-- pmem-quality:end -->") == 1
+    # auto 会先写 Cursor rules，再接 Codex：AGENTS 只留指针，避免 Cursor 双份加载
+    assert "不重复粘贴" in agents_md and ".cursor/rules/pmem.mdc" in agents_md
+    assert "【pmem检索】" not in agents_md
     out = capsys.readouterr().out
     assert "Claude Code" in out and "/hooks" in out
     assert "Hooks=full" in out
+    assert "AGENTS 只留指针" in out
 
 
 def test_init_only_wires_cursor_when_no_other_agent_is_present(tmp_path):
@@ -160,6 +164,17 @@ def test_init_only_wires_cursor_when_no_other_agent_is_present(tmp_path):
     assert not (tmp_path / "CLAUDE.md").exists() and not (tmp_path / ".codex").exists()
     main(["init", "--root", str(tmp_path), "--agents", "codex"])
     assert (tmp_path / ".codex" / "hooks.json").exists() and not (tmp_path / ".claude").exists()
+    # 已有 Cursor rules 时再接 Codex：AGENTS 只留指针
+    agents_md = (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
+    assert "不重复粘贴" in agents_md and "【pmem检索】" not in agents_md
+
+
+def test_init_codex_alone_writes_full_agents(tmp_path):
+    main(["init", "--root", str(tmp_path), "--agents", "codex"])
+    assert (tmp_path / ".codex" / "hooks.json").exists()
+    assert not (tmp_path / ".cursor" / "rules" / "pmem.mdc").exists()
+    agents_md = (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
+    assert "【pmem检索】" in agents_md and "不重复粘贴" not in agents_md
 
 
 class _Answer:

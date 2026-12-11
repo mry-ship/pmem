@@ -17,6 +17,8 @@ from pmem.generate.templates import (
     COMPACT_SKILL,
     CONSOLIDATE_SKILL,
     CURSOR_HOOKS,
+    CURSOR_QUALITY_POINTER_BLOCK,
+    CURSOR_RULE_POINTER_BLOCK,
     GENERATED,
     HOOK_WRAPPER,
     HOOK_WRAPPER_CMD,
@@ -268,9 +270,17 @@ def setup_claude(root: Path, hooks_mode: str = "auto", *, paired_with_cursor: bo
             "合并 .claude/settings.json 与 .mcp.json"
             + extra + f"；{enabled}")
 
+def _agents_md_blocks(root: Path) -> tuple[str, str]:
+    """Cursor 已有 alwaysApply rules 时，AGENTS.md 只写指针，避免 Cursor 双份加载全文。"""
+    if (root / ".cursor" / "rules" / "pmem.mdc").is_file():
+        return CURSOR_RULE_POINTER_BLOCK, CURSOR_QUALITY_POINTER_BLOCK
+    return RULE_BLOCK, QUALITY_RULE_BLOCK
+
+
 def setup_codex(root: Path, hooks_mode: str = "auto") -> str:
-    upsert_block(root / "AGENTS.md", RULE_BLOCK)
-    upsert_block(root / "AGENTS.md", QUALITY_RULE_BLOCK, QUALITY_BEGIN, QUALITY_END)
+    rule_block, quality_block = _agents_md_blocks(root)
+    upsert_block(root / "AGENTS.md", rule_block)
+    upsert_block(root / "AGENTS.md", quality_block, QUALITY_BEGIN, QUALITY_END)
     # Codex 只从 .agents/skills 读项目技能
     _write_skills(root / ".agents" / "skills")
     wanted = codex_hooks(hooks_mode)
@@ -283,9 +293,10 @@ def setup_codex(root: Path, hooks_mode: str = "auto") -> str:
         extra = "；Hooks=quiet（闸门+prompt/stop 保留，无 PreCompact）"
     else:
         extra = ""
+    pointer = "（Cursor rules 已在，AGENTS 只留指针防双份）" if rule_block is CURSOR_RULE_POINTER_BLOCK else ""
     return ("Codex：AGENTS.md 中的 pmem 段落与 pmem-quality 段落、.agents/skills/pmem-*、"
             "合并 .codex/hooks.json 与 .codex/config.toml"
-            + extra + f"；{enabled}")
+            + pointer + extra + f"；{enabled}")
 
 
 SETUP = {"cursor": setup_cursor, "claude": setup_claude, "codex": setup_codex}

@@ -10,7 +10,7 @@
 让 AI 编程助手记住项目里踩过的坑、排除过的方向和做过的决定，<br>
 并在下次改代码前自动想起来。
 
-![Version](https://img.shields.io/badge/version-0.7.7-blue)
+![Version](https://img.shields.io/badge/version-0.7.8-blue)
 ![License](https://img.shields.io/badge/license-GPL--3.0-green)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Cursor](https://img.shields.io/badge/Cursor-支持-000000)
@@ -37,7 +37,7 @@ pmem 把这些结论按**业务模块**沉淀成仓库里的 Markdown 文件。A
 | 👥 **团队共享** | 记忆随代码提交，队友拉代码就有；不需要服务器，不上传任何数据 |
 | 📉 **越用越收敛** | 记忆越积累，AI 越少犯同样的错、越少从头排查、越省 token，维护期越明显 |
 
-**关键数字**（口径见[效果](#效果)）：单次检索中位约 **7 毫秒**；真实问题的正确结论排进前 3 **90%**；一次修 bug 额外约 **3000～5000 token**；写进去的记忆被悄悄删掉 **0 条**。本仓库近 30 天（0.7.7 仍沿用 0.7.5 口径）：检索命中 **98%**、记忆被采用 **16%**、改前真查 **55%**。真实业务项目 TileMatch 近 14 天：检索命中 **99%**、改前真查 **98%**、跨人复用 **108** 次。
+**关键数字**（口径见[效果](#效果)）：单次检索中位约 **7 毫秒**；真实问题的正确结论排进前 3 **90%**；一次修 bug 额外约 **3000～5000 token**；写进去的记忆被悄悄删掉 **0 条**。本仓库近 30 天（0.7.8 仍沿用 0.7.5 口径）：检索命中 **98%**、记忆被采用 **16%**、改前真查 **55%**。真实业务项目 TileMatch 近 14 天：检索命中 **99%**、改前真查 **98%**、跨人复用 **108** 次。
 
 ## 工作原理
 
@@ -193,9 +193,9 @@ pmem format --apply                    # 把旧记忆里一整行的长正文断
 
 固定开销、速度和检索命中是本仓库实测。少被纠正、少花时间、少用 token，测的是上一代记忆系统；pmem 自己的端到端对比还没做，那组数字只能当保守参考。
 
-### 当前版本 0.7.7
+### 当前版本 0.7.8
 
-本版可直接看到的效果与口径（本仓库 `pmem report --days 30`，2026-11-21）。0.7.7 不改检索排序和采用判定，下表沿用这份报告：
+本版可直接看到的效果与口径（本仓库 `pmem report --days 30`，2026-11-21）。0.7.8 不改检索排序和采用判定，下表沿用这份报告：
 
 | 指标 | 当前数字 | 本版相关说明 |
 |---|---|---|
@@ -213,6 +213,7 @@ pmem format --apply                    # 把旧记忆里一整行的长正文断
 | v0.7.5 能力 | 已发布 | `pmem spec closed` 仍只读，三档不变。Markdown 标题和骨架里的其他栏目会结束当前节，原文里以冒号结尾的普通句子仍留在当前节。带类型的字段只对照入口里的路径#符号；没有这种入口，或入口函数没有这个参数时，不把别的函数的同名注解报成一致。规格摘录用同一条栏目边界。同一条 Read 的每条结果都未标失败才算已读，有一条失败就不算 |
 | v0.7.6 能力 | 已发布 | `spec.reminder` 与 `spec.read_before_edit` 缺省改回关闭。没写这两项的配置升级后不再提醒更新规格，也不再拦未读规格；文件里已经写成 true 的保持开启。首次 `pmem init` 直接回车保持关闭，输入 y 才打开规格提醒 |
 | v0.7.7 能力 | 已发布 | `wiki.auto` 缺省改为关闭，平时手动运行 `pmem wiki`；工程质量规则里 `pmem-minimal` / `pmem-review` 只在用户点名时加载，常驻规则缩成几行；检索结果不再输出 `unverified` 和 `source_hint`，没填的 `source_kind` 不再给 null，`check` 最多列 3 条；闸门放行时记下 `gate_pass`（没记忆 / 已提醒过 / 用户跳过）和工具调用 id；MCP `record_memory` 的说明里不再讲 when、enforced_by、source_kind、valid_from，这些字段本身仍可写 |
+| v0.7.8 能力 | 已发布 | `gate.question_review` 缺省关闭，不再用 stop followup 强行追「看过代码却未查记忆」；已接 Cursor rules 时 `pmem init` 写 Codex 的 `AGENTS.md` 只留指针，避免 Cursor 双份加载协议全文 |
 
 对照实验仍见下方「v0.5 和 v0.3 对比」；端到端「少被纠正 / 少耗时 / 少 token」还没在现行 pmem 上测完，请用 `pmem bench` 或继续看 `pmem report`。
 
@@ -256,7 +257,7 @@ pmem format --apply                    # 把旧记忆里一整行的长正文断
 | 其他工具调用 | 0 | Hook 约 0.2 秒 |
 | 涉及 1～2 个模块的一次修 bug | **合计约 3000～5000** | 检索本身可忽略 |
 
-想少付这笔固定开销：在 `.memory/config.yaml` 里关掉读代码摘要（`gate.read_digest`）和问答审查（`gate.question_review`）。说“跳过记忆”则本对话完全不查不写。
+想少付这笔固定开销：在 `.memory/config.yaml` 里关掉读代码摘要（`gate.read_digest`）。问答审查（`gate.question_review`）从 0.7.8 起缺省已关；要回合结束强行补查再改成 true。说“跳过记忆”则本对话完全不查不写。
 
 ### 能省多少
 
@@ -375,7 +376,8 @@ pmem format --apply                    # 把旧记忆里一整行的长正文断
 | v0.7.4 | `spec closed` 原文按同一文件顺序核对并剥说明前缀；规格摘录给契约全文，已读看整份对话；拒绝文案写明摘录后再改可放行；`modules.yaml` 认 `schema_version` | 已完成 |
 | v0.7.5 | 规格核对不再串节：未知栏目结束上一节，带类型的字段只对照入口函数；同一条 Read 有失败就不算已读 | 已完成 |
 | v0.7.6 | `spec.reminder` 与 `spec.read_before_edit` 缺省改回关闭。没写这两项的旧配置升级后不再提醒，也不再拦未读规格 | 已完成 |
-| v0.7.7 | 减负：`wiki.auto` 缺省关闭；`pmem-minimal` / `pmem-review` 只在点名时加载；检索结果去掉 `unverified` 与 `source_hint`，`check` 最多 3 条；闸门放行记 `gate_pass` | 已完成（当前版本 0.7.7） |
+| v0.7.7 | 减负：`wiki.auto` 缺省关闭；`pmem-minimal` / `pmem-review` 只在点名时加载；检索结果去掉 `unverified` 与 `source_hint`，`check` 最多 3 条；闸门放行记 `gate_pass` | 已完成 |
+| v0.7.8 | 再减负：`question_review` 缺省关；Cursor+Codex 同仓时 AGENTS 只留指向 `.cursor/rules` 的指针，防双份常驻提示词 | 已完成（当前版本 0.7.8） |
 
 ## 许可证
 

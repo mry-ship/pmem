@@ -3,8 +3,16 @@ import json
 import pytest
 
 from pmem.catalog.yamlfile import ModulesFile
-from pmem.generate.integrations import BLOCK_BEGIN, BLOCK_END, merge_group_hooks, merge_hooks, upsert_block
+from pmem.generate.integrations import (
+    BLOCK_BEGIN,
+    BLOCK_END,
+    _agents_md_blocks,
+    merge_group_hooks,
+    merge_hooks,
+    upsert_block,
+)
 from pmem.generate.templates import (
+    CURSOR_RULE_POINTER_BLOCK,
     MINIMAL_SKILL,
     QUALITY_BEGIN,
     QUALITY_BODY,
@@ -12,10 +20,23 @@ from pmem.generate.templates import (
     QUALITY_RULE,
     QUALITY_RULE_BLOCK,
     REVIEW_SKILL,
+    RULE_BLOCK,
     RULE_BODY,
 )
 
 BLOCK = f"{BLOCK_BEGIN}\npmem 段落\n{BLOCK_END}\n"
+
+
+def test_agents_md_blocks_pointer_when_cursor_rules_exist(tmp_path):
+    rule, quality = _agents_md_blocks(tmp_path)
+    assert rule is RULE_BLOCK and quality is QUALITY_RULE_BLOCK
+    rules = tmp_path / ".cursor" / "rules"
+    rules.mkdir(parents=True)
+    (rules / "pmem.mdc").write_text("x", encoding="utf-8")
+    rule, quality = _agents_md_blocks(tmp_path)
+    assert rule is CURSOR_RULE_POINTER_BLOCK
+    assert "不重复粘贴" in rule and "【pmem检索】" not in rule
+    assert ".cursor/rules/pmem-quality.mdc" in quality
 
 
 def test_upsert_block_without_end_marker_keeps_user_text(tmp_path):

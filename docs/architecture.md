@@ -1,8 +1,8 @@
-# pmem 架构
+﻿# pmem 架构
 
 本文是 v0.1 实现之后提炼出的最小架构。完整的设计过程见 `docs/superpowers/specs/`。
 
-**当前安装包 0.7.7（相对 0.7.6 的增量）**：`wiki.auto` 缺省改为关闭，平时手动运行 `pmem wiki`；`pmem-minimal` / `pmem-review` 只在用户点名时加载，常驻质量规则缩成几行；检索结果去掉 `unverified` 与 `source_hint`，没填的 `source_kind` 不再输出，`check` 最多列 3 条；闸门放行时记 `gate_pass` 和工具调用 id。0.7.6 的 `spec.reminder` 与 `spec.read_before_edit` 缺省关闭仍然成立。
+**当前安装包 0.7.8（相对 0.7.7 的增量）**：`gate.question_review` 缺省关闭；已接 Cursor rules 时 `pmem init` 写 Codex 的 `AGENTS.md` 只留指向 `.cursor/rules` 的指针，避免 Cursor 双份加载。0.7.7 的 `wiki.auto` 缺省关闭与质量技能点名加载仍然成立。
 
 **0.7.6（相对 0.7.5 的增量）**：`spec.reminder` 与 `spec.read_before_edit` 缺省改回关闭。没写这两项的配置升级后不再提醒更新规格，也不再拦未读规格；文件里已经写成 true 的保持开启。首次 `pmem init` 直接回车保持关闭，输入 y 才打开规格提醒。0.7.5 的规格核对不再串节、字段签名只对照入口、同一条 Read 有失败就不算已读仍然成立。效果数字与路线表以 README / 手册为准。
 

@@ -26,7 +26,7 @@ DEFAULTS: dict = {
         "stop_reminder": True,
         "analysis_reminder": False,
         "read_digest": True,
-        "question_review": True,
+        "question_review": False,
         # 只改了这些文件的模块，结束时不提醒写功能记录（改前的记忆检查照旧）
         "record_exempt": [
             "**/test/**", "**/tests/**", "**/__tests__/**", "**/test_*.*", "**/*_test.*", "**/*.test.*",

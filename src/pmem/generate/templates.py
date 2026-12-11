@@ -47,7 +47,7 @@ gate:
   resume_markers: ["恢复记忆", "resume-memory"]   # 误判或改主意时，说这个重新打开
   analysis_reminder: false  # 默认关：结束 followup 会打断用户阅读；需要时改 true（排查类查过未落结论、纯查阅未写都会催）
   read_digest: true         # Agent 读某模块的代码时，自动附上该模块的记忆摘要（每个对话每个模块一次）
-  question_review: true     # 提问涉及某模块、回答前却没看过它的记忆时，回合结束让 Agent 补查并核对回答
+  question_review: false    # 默认关：避免 Cursor 用 stop followup 强行追一轮；要补查核对改成 true
 write:
   default_status: active  # active 直接生效 / draft 需审阅
   content_min: 20
@@ -162,6 +162,29 @@ alwaysApply: true
 QUALITY_RULE_BLOCK = (
     f"{QUALITY_BEGIN}\n<!-- 本段由 pmem init 生成，重新运行会覆盖本段；本段之外的内容不受影响 -->\n"
     f"{QUALITY_BODY}{QUALITY_END}\n"
+)
+
+# Cursor 已有 alwaysApply rules 时，AGENTS.md / 同类文件只留指针，避免 Cursor 双份加载全文
+CURSOR_RULE_POINTER_BODY = """\
+# 项目研发记忆（pmem）
+
+本项目已用 Cursor 规则接入：全文见 `.cursor/rules/pmem.mdc`。
+此处不重复粘贴，避免 Cursor 同时加载 AGENTS.md 与 rules 时双份吃上下文。
+Codex 请打开并遵守该规则文件；MCP 仍用 search_memory / record_memory。
+用户说“跳过记忆”时，本对话不查也不写。
+"""
+CURSOR_QUALITY_POINTER_BODY = """\
+# 工程质量
+
+全文见 `.cursor/rules/pmem-quality.mdc`。此处不重复粘贴，避免 Cursor 双份加载。
+"""
+CURSOR_RULE_POINTER_BLOCK = (
+    f"{BLOCK_BEGIN}\n<!-- 本段由 pmem init 生成，重新运行会覆盖本段；本段之外的内容不受影响 -->\n"
+    f"{CURSOR_RULE_POINTER_BODY}{BLOCK_END}\n"
+)
+CURSOR_QUALITY_POINTER_BLOCK = (
+    f"{QUALITY_BEGIN}\n<!-- 本段由 pmem init 生成，重新运行会覆盖本段；本段之外的内容不受影响 -->\n"
+    f"{CURSOR_QUALITY_POINTER_BODY}{QUALITY_END}\n"
 )
 
 BOOTSTRAP_SKILL = """\
